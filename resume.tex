@@ -69,10 +69,10 @@ Track: Signal \& Image Processing and Machine Learning
 \datedheading{Physics-Guided Residual Diffusion for Missing-Contrast MRI Synthesis}{In progress}
 \roleline{Ongoing Research Project}
 \begin{itemize}
-  \item Investigating missing-contrast brain MRI synthesis from arbitrary sets of observed acquisitions, with a focus on preserving anatomy and pathology under protocol and scanner variation.
-  \item Designing a protocol-aware 3D set encoder and differentiable MR signal renderer to produce a physics prior, with bounded scanner-aware correction for systematic model mismatch.
-  \item Proposing staged training that freezes the deterministic predictor before learning latent residual diffusion, separating predictable image structure from unresolved conditional variation.
-  \item Planning evaluation on UPENN-GBM, Yale Brain Mets, and ADNI using subject-disjoint splits, held-out protocol/scanner tests, tumor-region analysis, and uncertainty calibration; ablations will compare residual versus full-image diffusion and isolate the physics contribution.
+  \item Developing a fully 3D framework that synthesizes a missing brain MRI contrast from any subset of the acquired ones (T1, T2, PD), using about 3,700 ADNI exams across scanner models and field strengths (1.5\,T / 3\,T).
+  \item Estimating quantitative tissue maps (T1, T2, PD) with a shared 3D encoder, attention fusion, and decoder, then rendering the target contrast through a Bloch signal model; training is self-supervised by re-rendering every available contrast, with a subset-consistency loss so the maps do not depend on which contrasts are observed.
+  \item Correcting what the approximate Bloch equations cannot capture with a few-step residual diffusion that starts from the physics rendering and is conditioned on scanner descriptions encoded by a frozen LLM; a stop-gradient keeps this correction from distorting the tissue maps.
+  \item Reproduced five state-of-the-art baselines (APT, AsynDiff3D, Hyper-GAE, ResViT, CRL) on the same data split under one 3D evaluation protocol; planning to validate tissue maps through gray- and white-matter T1/T2/PD distributions across input subsets and scanners.
 \end{itemize}
 
 \vspace{3pt}
