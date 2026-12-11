@@ -66,13 +66,13 @@ Track: Signal \& Image Processing and Machine Learning
 \end{itemize}
 
 \resumesection{RESEARCH EXPERIENCE}
-\datedheading{Physics-Guided Residual Diffusion for Missing-Contrast MRI Synthesis}{In progress}
+\datedheading{Physics-Guided Synthesis of Missing MRI Contrasts}{In progress}
 \roleline{Ongoing Research Project}
 \begin{itemize}
-  \item Developing a fully 3D framework that synthesizes a missing brain MRI contrast from any subset of the acquired ones (T1, T2, PD), using about 3,700 ADNI exams across scanner models and field strengths (1.5\,T / 3\,T).
-  \item Estimating quantitative tissue maps (T1, T2, PD) with a shared 3D encoder, attention fusion, and decoder, then rendering the target contrast through a Bloch signal model; training is self-supervised by re-rendering every available contrast, with a subset-consistency loss so the maps do not depend on which contrasts are observed.
-  \item Correcting what the approximate Bloch equations cannot capture with a few-step residual diffusion that starts from the physics rendering and is conditioned on scanner descriptions encoded by a frozen LLM; a stop-gradient keeps this correction from distorting the tissue maps.
-  \item Reproduced five state-of-the-art baselines (APT, AsynDiff3D, Hyper-GAE, ResViT, CRL) on the same data split under one 3D evaluation protocol; planning to validate tissue maps through gray- and white-matter T1/T2/PD distributions across input subsets and scanners.
+  \item Developing a fully 3D framework that synthesizes a missing brain MRI contrast (T1w, PDw, or T2w) from any subset of the acquired ones, using 1,405 Siemens 1.5\,T exams from ADNI with a patient-level 80/5/15 split.
+  \item Estimating tissue maps (T1, T2, PD) with a shared 3D encoder, attention fusion, and decoder, trained without ground-truth maps by re-rendering the acquired contrasts through sequence-specific signal models (MPRAGE, dual-echo TSE); inputs are randomly dropped so one network handles any observed subset.
+  \item Adding a learned correction on top of the frozen physics rendering to recover what the signal equations miss; comparing an additive 3D U-Net with diffusion-based refinement, with and without frozen-LLM scanner-text conditioning.
+  \item Evaluation plan: (1) tissue maps must be physically plausible and unaffected by external factors, checked via gray- and white-matter T1/T2/PD values across scanners and input subsets; (2) synthesis must outperform five reproduced state-of-the-art baselines (APT, AsynDiff3D, Hyper-GAE, ResViT, CRL) under one 3D evaluation protocol.
 \end{itemize}
 
 \vspace{3pt}
@@ -106,7 +106,7 @@ Track: Signal \& Image Processing and Machine Learning
 
 \resumesection{SKILLS \& INTERESTS}
 \begin{itemize}
-  \item \textbf{Technical Skills:} AI-Assisted Development, Python, C/C++, PyTorch, NumPy, OpenCV, Matplotlib, LaTeX
+  \item \textbf{Technical Skills:} Python, C/C++, PyTorch, NumPy, OpenCV, Matplotlib, LaTeX
   \item \textbf{Languages:} English (Proficient), Chinese (Native)
   \item \textbf{Interests:} Fitness, Hiking, Swimming
 \end{itemize}
